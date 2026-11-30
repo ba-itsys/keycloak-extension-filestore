@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.2.2](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.2.1...v3.2.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* support OID4VC scopes for credential issuance ([5ed1854](https://github.com/ba-itsys/keycloak-extension-filestore/commit/5ed18542bbff895a89fee2b9a8584a132cb2c8bc))
+
+
+### Dependencies
+
+* **deps-dev:** bump com.diffplug.spotless:spotless-maven-plugin ([f24bba4](https://github.com/ba-itsys/keycloak-extension-filestore/commit/f24bba4e77458dd9ec54a01bf9905a766f9433b7))
+* **deps-dev:** bump com.diffplug.spotless:spotless-maven-plugin ([5a58175](https://github.com/ba-itsys/keycloak-extension-filestore/commit/5a581758af8d44c0ebc95e606e16a752d4fc36d3))
+
 ## [3.2.1](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.2.0...v3.2.1) (2026-11-03)
 
 
