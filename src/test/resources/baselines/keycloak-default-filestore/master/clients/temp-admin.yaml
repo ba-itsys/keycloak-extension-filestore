@@ -11,6 +11,7 @@ clientScopes:
   web-origins: true
   service_account: true
   acr: true
+  kc-admin-api: true
   address: false
   phone: false
   profile: true

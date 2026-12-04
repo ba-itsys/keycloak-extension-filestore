@@ -11,6 +11,7 @@ clientId: security-admin-console
 clientScopes:
   web-origins: true
   acr: true
+  kc-admin-api: true
   address: false
   phone: false
   profile: true

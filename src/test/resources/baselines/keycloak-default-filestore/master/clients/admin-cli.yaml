@@ -9,6 +9,7 @@ clientId: admin-cli
 clientScopes:
   web-origins: true
   acr: true
+  kc-admin-api: true
   address: false
   phone: false
   profile: true
