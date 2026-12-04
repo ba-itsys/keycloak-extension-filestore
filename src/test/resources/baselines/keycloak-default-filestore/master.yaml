@@ -667,6 +667,14 @@ components:
   providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
   subType: anonymous
   updated: false
+- config: {}
+  id: <generated-id>
+  name: Default Roles Disabled
+  parentId: master
+  providerId: default-roles
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: anonymous
+  updated: false
 - config:
     allowed-protocol-mapper-types: saml-user-attribute-mapper
   id: <generated-id>
@@ -694,6 +702,22 @@ components:
   providerId: registration-web-origins
   providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
   subType: anonymous
+  updated: false
+- config: {}
+  id: <generated-id>
+  name: Full Scope Disabled
+  parentId: master
+  providerId: scope
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: authenticated
+  updated: false
+- config: {}
+  id: <generated-id>
+  name: Default Roles Disabled
+  parentId: master
+  providerId: default-roles
+  providerType: org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy
+  subType: authenticated
   updated: false
 - config:
     allowed-protocol-mapper-types: saml-user-attribute-mapper
