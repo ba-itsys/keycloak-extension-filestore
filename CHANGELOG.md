@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.3.0](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.2.2...v3.3.0) (2026-12-04)
+
+
+### Features
+
+* update to Keycloak 26.8.2 ([fde4a98](https://github.com/ba-itsys/keycloak-extension-filestore/commit/fde4a98762734dcb311e285c9783f8bcaa74fe3e))
+
+
+### Bug Fixes
+
+* readonly mode + docs ([c6daa53](https://github.com/ba-itsys/keycloak-extension-filestore/commit/c6daa53a8575177fa0f682f5ae9e7a26d6b2a4fa))
+
+
+### Documentation
+
+* add per-version Keycloak upgrade notes ([15b1da1](https://github.com/ba-itsys/keycloak-extension-filestore/commit/15b1da191a6ed704bc52a0c0aa57757ea88a4857))
+
 ## [3.2.2](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.2.1...v3.2.2) (2026-11-30)
 
 
