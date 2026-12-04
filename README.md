@@ -76,6 +76,11 @@ With no relational database in that setup, this extension's deployment-state pro
 This extension currently does NOT support Keycloak Organizations and thus must be run with the corresponding feature
 flag turned off.
 
+# Upgrading Keycloak
+
+This extension does not run Keycloak's migrations, so some Keycloak upgrades need manual changes to an
+existing filestore. [docs/upgrading-keycloak.md](docs/upgrading-keycloak.md) lists them per Keycloak version.
+
 ## Maven Coordinates
 
 ```xml
