@@ -41,7 +41,8 @@ public class FileStoreKeycloakServerConfig implements KeycloakServerConfig {
                 .featuresDisabled(Profile.Feature.AUTHORIZATION, Profile.Feature.ORGANIZATION)
                 .option("feature-admin-fine-grained-authz", "disabled")
                 .option("spi-datastore--provider", "file")
-                .option("spi-map-storage--file--dir", KeycloakModelTest.TEST_FILESTORE_DIR);
+                .option("spi-map-storage--file--dir", KeycloakModelTest.TEST_FILESTORE_DIR)
+                .option("spi-map-storage--file--read-only", "false");
     }
 
     static KeycloakServerConfigBuilder currentProjectDependency(KeycloakServerConfigBuilder config) {

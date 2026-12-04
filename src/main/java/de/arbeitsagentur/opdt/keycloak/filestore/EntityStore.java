@@ -36,6 +36,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.jboss.logging.Logger;
+import org.keycloak.Config;
 
 public final class EntityStore {
     private static final Logger LOG = Logger.getLogger(EntityStore.class);
@@ -118,6 +119,7 @@ public final class EntityStore {
     }
 
     public static void delete(Path path) {
+        ensureWritable();
         ensureInitialized();
         LOCK.writeLock().lock();
 
@@ -133,6 +135,7 @@ public final class EntityStore {
     }
 
     public static <E extends AbstractEntity & UpdatableEntity> void write(Path path, E entity) {
+        ensureWritable();
         ensureInitialized();
         LOCK.writeLock().lock();
         try {
@@ -142,6 +145,14 @@ public final class EntityStore {
             throw new RuntimeException(e);
         } finally {
             LOCK.writeLock().unlock();
+        }
+    }
+
+    private static void ensureWritable() {
+        boolean readOnly = Config.scope("mapStorage", "file").getBoolean("read-only", true);
+        if (readOnly) {
+            throw new IllegalStateException(
+                    "File store is configured as read only. Set --spi-map-storage--file--read-only=false to allow changes.");
         }
     }
 
