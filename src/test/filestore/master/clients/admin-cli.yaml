@@ -8,6 +8,7 @@ bearerOnly: false
 clientAuthenticatorType: client-secret
 clientId: admin-cli
 clientScopes:
+  kc-admin-api: true
   profile: false
   email: false
   address: false
