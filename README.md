@@ -6,8 +6,15 @@
 Implements client, clientscope, group, realm, role and identity-provider file-based storage.
 Initially forked from Keycloak's own experimental version.
 
-Intended to be used in read-only filesystems, for example mounted K8s-configmaps (but can also be used to interactively
-create the configuration by using the admin console).
+For production, mount the filestore directory read only (for example, from a Kubernetes ConfigMap). The setting
+`--spi-map-storage--file--read-only` also rejects file entity writes and deletes, and defaults to `true`. Set it to
+`false` only while a trusted operator generates configuration through the admin console. Keep it enabled before serving
+production traffic. Enforce read only access at the filesystem or container platform as well.
+
+Do not set the option to `false` in a deployment where delegated realm administrators or outside client registrants can
+create or edit entities. When writes are enabled, the extension expands environment variable placeholders when it loads
+YAML files at startup, including files it wrote from API changes. A user who can write entity values could therefore
+cause those values to be interpreted as environment variable references on a later restart.
 
 The extension provides its own `DatastoreProvider` that serves the **config areas** (realms, clients, client scopes,
 roles, groups, identity providers) from files. Everything it does not serve — users, sessions, and other dynamic state —
@@ -21,8 +28,10 @@ Requires **Keycloak 26.8.0** or newer.
 - Put the JAR in Keycloak's `providers` folder.
 - Select the file datastore with `--spi-datastore--provider=file` and enable the required `stateless` feature with
   `--features=stateless`.
-- Point the extension at the filestore directory with `--spi-map-storage--file--dir=<path>` (for example a mounted,
-  read-only ConfigMap).
+- Point the extension at the filestore directory with `--spi-map-storage--file--dir=<path>` (for production, use a
+  read only mount such as a ConfigMap mounted with read only permissions).
+- Keep `--spi-map-storage--file--read-only=true` for production. The default is `true`. Set it to `false` only in a
+  trusted configuration generation environment.
 
 Once `file` is the selected datastore, the extension automatically disables the SPI providers that would otherwise
 shadow the file-backed config stores (the JPA realm provider and the realm / authorization / organization caches), so
@@ -35,6 +44,7 @@ you no longer need to set those disables by hand. Features that are not supporte
 | --features=stateless                                                    | Required — stores sessions and other dynamic state in the datastore instead of Infinispan                                                                    |
 | --cache-embedded-cluster-name=<unique-name>                             | Required unless `--cache=local` — any name except the default `ISPN`, unique per deployment                                                                  |
 | --spi-map-storage--file--dir=<path>                                     | Directory the config files are read from / written to                                                                                                        |
+| --spi-map-storage--file--read-only=<true or false>                      | Reject writes and deletes through the file store. Defaults to `true`                                                                                         |
 | --spi-datastore--file--resources-version-seed=<seed>                    | Optional — pins the theme `/resources/{tag}/` cache-buster to a stable value across replicas (recommended for rolling updates without a relational database) |
 | --features-disabled=authorization,admin-fine-grained-authz,organization | Disable unsupported features                                                                                                                                 |
 
