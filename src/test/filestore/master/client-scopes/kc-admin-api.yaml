@@ -1,0 +1,20 @@
+attributes:
+  consent.screen.text: ''
+  include.in.token.scope: 'true'
+  display.on.consent.screen: 'false'
+description: Grants access to the Keycloak Admin REST API by adding its required audience
+  to the token
+id: kc-admin-api
+name: kc-admin-api
+protocol: openid-connect
+protocolMappers:
+- config:
+    introspection.token.claim: 'true'
+    lightweight.claim: 'true'
+    access.token.claim: 'true'
+  id: ce431225-f52c-426e-8b0e-3c9247ab0797
+  isUpdated: false
+  name: admin-api-audience
+  protocolMapper: oidc-admin-api-audience-mapper
+realmId: master
+scopeMappings: []
