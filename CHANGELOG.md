@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.1](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.3.0...v3.3.1) (2026-12-18)
+
+
+### Dependencies
+
+* **deps-dev:** bump org.apache.maven.plugins:maven-surefire-plugin ([132c51c](https://github.com/ba-itsys/keycloak-extension-filestore/commit/132c51c8b366f9c96b69973d2fc79b324adfb82c))
+
 ## [3.3.0](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.2.2...v3.3.0) (2026-12-04)
 
 
