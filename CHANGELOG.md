@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.0](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.3.0...v3.4.0) (2026-12-21)
+
+
+### Features
+
+* Upgrade to Keycloak 26.8.4 ([2e61a50](https://github.com/ba-itsys/keycloak-extension-filestore/commit/2e61a50765f0334938251e6ddaa589d0ef2c1f32))
+
+
+### Dependencies
+
+* **deps-dev:** bump org.apache.maven.plugins:maven-surefire-plugin ([132c51c](https://github.com/ba-itsys/keycloak-extension-filestore/commit/132c51c8b366f9c96b69973d2fc79b324adfb82c))
+
 ## [3.3.0](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.2.2...v3.3.0) (2026-12-04)
 
 
