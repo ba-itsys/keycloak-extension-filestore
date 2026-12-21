@@ -39,7 +39,7 @@ jobs:
       - name: Enable auto-merge for Dependabot PRs
         if: |
           steps.metadata.outputs.update-type == 'version-update:semver-patch'
-           || (steps.metadata.outputs.update-type == 'version-update:semver-minor' && steps.dependabot-metadata.outputs.dependency-group != 'keycloak')
+           || (steps.metadata.outputs.update-type == 'version-update:semver-minor' && steps.metadata.outputs.dependency-group != 'keycloak')
 
         run: |
           gh pr edit "$PR_URL" --add-label "automerge"
