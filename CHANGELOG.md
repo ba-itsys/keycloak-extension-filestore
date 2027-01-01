@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.1](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.4.0...v3.4.1) (2027-01-01)
+
+
+### Dependencies
+
+* **deps:** bump org.apache.maven.plugins:maven-source-plugin ([20e8f9d](https://github.com/ba-itsys/keycloak-extension-filestore/commit/20e8f9d1c1f8999e4d13be996fc8c29359500cc2))
+
 ## [3.4.0](https://github.com/ba-itsys/keycloak-extension-filestore/compare/v3.3.0...v3.4.0) (2026-12-21)
 
 
